@@ -1,0 +1,69 @@
+
+---
+
+### 🎬 **demo_instructions.txt**
+```text
+==============================
+NETWORK FILE SHARING DEMO GUIDE
+==============================
+
+🧩 1. Launch Server
+-------------------
+cd server
+export DYLD_LIBRARY_PATH="$(brew --prefix openssl@3)/lib:${DYLD_LIBRARY_PATH:-}"
+./server 9000
+# Output: [*] Server listening on port 9000
+
+🧠 2. Client 1 (Uploader)
+--------------------------
+cd client
+export DYLD_LIBRARY_PATH="$(brew --prefix openssl@3)/lib:${DYLD_LIBRARY_PATH:-}"
+./client 127.0.0.1 9000
+
+cmd> LOGIN alice password
+< OK
+
+cmd> UPLOAD /Users/swagatmallick/small.txt
+Sent 27 / 27 bytes
+< OK b18f0652444942d32ff260d435dbcb13867cc535e028ef4e17cbd12e817a1576
+
+cmd> QUIT
+
+
+🧠 3. Client 2 (Downloader)
+----------------------------
+cd client
+export DYLD_LIBRARY_PATH="$(brew --prefix openssl@3)/lib:${DYLD_LIBRARY_PATH:-}"
+./client 127.0.0.1 9000
+
+cmd> LOGIN bob pass123
+< OK
+
+cmd> LIST
+_Users_swagatmallick_small.txt
+
+cmd> DOWNLOAD _Users_swagatmallick_small.txt
+Received 27 / 27 bytes
+< DONE b18f0652444942d32ff260d435dbcb13867cc535e028ef4e17cbd12e817a1576
+
+cmd> QUIT
+
+
+🧾 4. Verify Integrity
+-----------------------
+shasum -a 256 _Users_swagatmallick_small.txt
+# Match: b18f0652444942d32ff260d435dbcb13867cc535e028ef4e17cbd12e817a1576
+
+✅ Transfer validated successfully!
+
+
+🧱 5. Submission Packaging
+--------------------------
+cd /Users/swagatmallick/Swagat/VScode
+zip -r network-file-sharing-submission.zip network-file-sharing
+
+Include:
+- server/Server.cpp
+- client/Client.cpp
+- README.md
+- demo_instructions.txt
